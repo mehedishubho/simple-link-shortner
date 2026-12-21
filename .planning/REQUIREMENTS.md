@@ -110,48 +110,48 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | — | Pending |
-| AUTH-02 | — | Pending |
-| AUTH-03 | — | Pending |
-| AUTH-04 | — | Pending |
-| LINK-01 | — | Pending |
-| LINK-02 | — | Pending |
-| LINK-03 | — | Pending |
-| LINK-04 | — | Pending |
-| LINK-05 | — | Pending |
-| LINK-06 | — | Pending |
-| LINK-07 | — | Pending |
-| LINK-08 | — | Pending |
-| LINK-09 | — | Pending |
-| LINK-10 | — | Pending |
-| LINK-11 | — | Pending |
-| LINK-12 | — | Pending |
-| LINK-13 | — | Pending |
-| LINK-14 | — | Pending |
-| LINK-15 | — | Pending |
-| REDIR-01 | — | Pending |
-| REDIR-02 | — | Pending |
-| REDIR-03 | — | Pending |
-| REDIR-04 | — | Pending |
-| REDIR-05 | — | Pending |
-| AN-01 | — | Pending |
-| AN-02 | — | Pending |
-| AN-03 | — | Pending |
-| AN-04 | — | Pending |
-| SET-01 | — | Pending |
-| SET-02 | — | Pending |
-| SET-03 | — | Pending |
-| UI-01 | — | Pending |
-| UI-02 | — | Pending |
-| UI-03 | — | Pending |
-| UI-04 | — | Pending |
-| PERF-01 | — | Pending |
+| AUTH-01 | Phase 1 | Pending |
+| AUTH-02 | Phase 1 | Pending |
+| AUTH-03 | Phase 1 | Pending |
+| AUTH-04 | Phase 1 | Pending |
+| LINK-01 | Phase 2 | Pending |
+| LINK-02 | Phase 2 | Pending |
+| LINK-03 | Phase 2 | Pending |
+| LINK-04 | Phase 2 | Pending |
+| LINK-05 | Phase 5 | Pending |
+| LINK-06 | Phase 5 | Pending |
+| LINK-07 | Phase 5 | Pending |
+| LINK-08 | Phase 2 | Pending |
+| LINK-09 | Phase 2 | Pending |
+| LINK-10 | Phase 3 | Pending |
+| LINK-11 | Phase 3 | Pending |
+| LINK-12 | Phase 3 | Pending |
+| LINK-13 | Phase 3 | Pending |
+| LINK-14 | Phase 2 | Pending |
+| LINK-15 | Phase 5 | Pending |
+| REDIR-01 | Phase 2 | Pending |
+| REDIR-02 | Phase 2 | Pending |
+| REDIR-03 | Phase 2 | Pending |
+| REDIR-04 | Phase 2 | Pending |
+| REDIR-05 | Phase 2 | Pending |
+| AN-01 | Phase 3 | Pending |
+| AN-02 | Phase 3 | Pending |
+| AN-03 | Phase 3 | Pending |
+| AN-04 | Phase 3 | Pending |
+| SET-01 | Phase 4 | Pending |
+| SET-02 | Phase 1 | Pending |
+| SET-03 | Phase 4 | Pending |
+| UI-01 | Phase 3 | Pending |
+| UI-02 | Phase 5 | Pending |
+| UI-03 | Phase 5 | Pending |
+| UI-04 | Phase 5 | Pending |
+| PERF-01 | Phase 6 | Pending |
 
 **Coverage:**
 - v1 requirements: 36 total
-- Mapped to phases: 0
-- Unmapped: 36 ⚠️ (roadmap creation will map all)
+- Mapped to phases: 36
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-12-22*
-*Last updated: 2026-12-22 after initial definition*
+*Last updated: 2026-12-22 after roadmap creation (traceability mapped)*
