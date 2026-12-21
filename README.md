@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GShort-style Link Management App
 
-## Getting Started
+A Next.js 16.5.3 + PostgreSQL link-shortening and link-management application based on `docs/reference/dashboard-reference.png`.
 
-First, run the development server:
+## Agent Skills
+
+This project maintains approved AI coding agent skills under:
+
+`.agents/skills/`
+
+See `AGENTS.md` for the approved skill list and usage policies.
+
+## Start here
+
+1. Read `PRD.md` for the product requirements.
+2. Read `AGENTS.md` for rules shared by coding agents.
+3. Read `CLAUDE.md` for Claude Code and GSD workflow instructions.
+4. Read `docs/GSD-HANDOFF.md` and `docs/OPEN-QUESTIONS.md`.
+5. Start GSD Core with `/gsd-new-project`; use the PRD and handoff as the project context.
+
+GSD Core should create and own `.planning/` artifacts, including the project definition, requirements, roadmap, state, research, and phase plans. Those artifacts are intentionally not pre-created here.
+
+## Proposed stack
+
+- Next.js 16.5.3 App Router
+- TypeScript
+- PostgreSQL
+- Drizzle ORM + Drizzle Kit
+- Zod 4
+- Better Auth
+- Tailwind CSS + shadcn/ui
+- pnpm
+- Vitest + Playwright
+
+Redis and BullMQ are intentionally deferred from the initial baseline. Add them only after approved requirements or measured performance needs justify them.
+
+## Local development setup (after GSD approves the scaffold)
+
+The following is the intended setup sequence. Exact package scripts should be created and verified during the initial implementation phase.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local
+# Fill in the local PostgreSQL connection and strong application secrets.
+pnpm db:generate
+pnpm db:migrate
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The project should provide and document scripts equivalent to:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `dev` — start Next.js development server.
+- `build` — production build.
+- `start` — production server.
+- `lint` — lint the codebase.
+- `typecheck` — TypeScript check.
+- `test` — unit/integration tests.
+- `test:e2e` — Playwright end-to-end tests.
+- `db:generate` — generate Drizzle migrations.
+- `db:migrate` — apply migrations.
+- `db:studio` — optional Drizzle Studio workflow.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Do not assume these scripts exist until they are added to `package.json`.
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+See `.env.example`. Do not commit `.env.local` or real secrets.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Important product constraints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- No Subscription, Affiliate Commission, Developer API, or Support sections.
+- The screenshot's Google link and Search.app link columns are required UI, but actual provider APIs must be verified before integration.
+- Adstree's role is unresolved. Do not invent an ad redirect/interstitial flow.
+- PostgreSQL is the source of truth. Redis/queues are deferred.
+- The 100,000–150,000 daily visit target must be verified through burst/load testing before production capacity is approved.
 
-## Deploy on Vercel
+## Reference materials
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Screenshot: `docs/reference/dashboard-reference.webp`
+- Product requirements: `PRD.md`
+- Architecture: `docs/ARCHITECTURE.md`
+- Data model: `docs/DATA-MODEL.md`
+- Open decisions: `docs/OPEN-QUESTIONS.md`
+- GSD handoff: `docs/GSD-HANDOFF.md`
