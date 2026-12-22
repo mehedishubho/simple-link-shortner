@@ -694,17 +694,17 @@ export default async function RootAlias() {
 | A6 | `auth.api.listUsers` server-side no-session behavior | Alternatives table | None material — recommendation is a direct Drizzle COUNT read (no auth semantics needed); listUsers is only the alternative |
 | A7 | Exact `@custom-variant` syntax string matches the current Tailwind 4.x line (syntax was confirmed by multiple secondary sources, not by an official doc page this session) | Pitfall 1 | Low — typecheck/build fails loudly if the syntax is off; trivial fix |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Session-table IP/user-agent storage vs the no-raw-IP posture** (Pitfall 8)
+1. **Session-table IP/user-agent storage vs the no-raw-IP posture** (Pitfall 8) — RESOLVED: `advanced.ipAddress.disableIpTracking: true` in the Better Auth server config (plan 01-01, Task 3 — `features/auth/server/auth.ts`); recorded as a decision in that task's summary and dispositioned as T-01-04 (no raw IP is persisted in any Phase 1 table).
    - What we know: Better Auth's generated session table includes `ipAddress` and `userAgent` columns by default (visible in its generated-schema snapshots); AGENTS.md §8 says "do not persist raw IP addresses by default"; the posture there targets visitor analytics, and an admin's own login IP is a different (security-audit) case.
    - What's unclear: whether the user wants `advanced.ipAddress.disableIpTracking: true` (strictest reading of the posture) or default tracking for login-audit value.
    - Recommendation: default to `disableIpTracking: true` for v1 (single admin, no email recovery, nothing consumes the IP), record it as a decision; raise at the plan checkpoint for confirmation.
-2. **Setup guard flavor: advisory lock vs atomic guard row** (Pattern 2)
+2. **Setup guard flavor: advisory lock vs atomic guard row** (Pattern 2) — RESOLVED: advisory lock — `pg_advisory_xact_lock(hashtext('gshort:setup'))` inside a `db.transaction` spanning count-then-create, with the `user.email` UNIQUE constraint as the DB backstop (plan 01-03, Task 1 — `features/auth/server/setup-service.ts`). Chosen over the recommended guard-row claim: a process crash between a guard-row claim and `createUser` would leave a permanent "setup done" marker with no admin — an unrecoverable lock-out for an app with no recovery flow — whereas the transaction-scoped lock is released by PostgreSQL on connection loss. Race safety proven by the concurrency tests in `tests/auth/setup.test.ts`; dispositioned as T-01-07.
    - What we know: both are race-safe; the lock needs one transaction spanning count + createUser (advisory lock inside a Drizzle transaction, but `auth.api.createUser` uses its own adapter connection); the guard row makes the claim atomic in app_settings but needs compensation (delete row on failed create) to stay retry-safe (D-30).
    - What's unclear: none materially — this is an implementation choice.
    - Recommendation: guard-row claim (`INSERT ... ON CONFLICT DO NOTHING RETURNING id`) as the primary gate with the UNIQUE email constraint as backstop, plus a concurrency test; keep the advisory lock as the documented alternative.
-3. **First `/setup` discoverability when another visitor reaches the app first** (D-09 edge)
+3. **First `/setup` discoverability when another visitor reaches the app first** (D-09 edge) — RESOLVED: accepted risk — inherent to the user-chosen first-run setup model (D-09) for a private deployment; dispositioned as T-01-12 (Elevation of Privilege, medium, accept) in plan 01-03's threat model; the setup copy states it creates the admin account (D-29); network-level protection is deployment scope, not Phase 1.
    - What we know: anyone who hits the app before the real admin can claim the single admin account. This is inherent to the user's chosen first-run-setup model (D-09) and acceptable for a private deployment, but it is a real window.
    - Recommendation: surface this in the plan's UI copy ("this screen creates the admin account" per D-29 already communicates it) and note it as an accepted risk; mitigation beyond that (network-level protection) is deployment-scope, not Phase 1.
 
