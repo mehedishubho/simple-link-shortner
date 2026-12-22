@@ -34,8 +34,14 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The acting user comes only from the session — tests prove an unauthenticated server action is rejected and a client-supplied user ID in a payload is never honored
   4. Admin can log out from the header and the session is genuinely invalid (revisiting a protected page requires signing in again)
   5. Admin can switch light/dark/system from the header toggle and the choice persists across reloads
-**Plans**: TBD
-**UI hint**: yes
+**Plans:** 5 plans
+Plans:
+- [ ] 01-01-PLAN.md — Boot on an empty database: toolchain, env, single tuned pool, full schema + Better Auth tables, `pnpm db:migrate` from empty (package-legitimacy gate)
+- [ ] 01-02-PLAN.md — Themed UI foundation: shadcn init, UI-SPEC OKLCH tokens + class-based dark mode, ThemeProvider, 3-state theme toggle
+- [ ] 01-03-PLAN.md — First-visit setup creates the admin (race-safe), signs in, protected `/dashboard` + `/settings` with return-path redirects
+- [ ] 01-04-PLAN.md — Sign in with return-to-page (open-redirect safe), generic errors, genuine logout from the header
+- [ ] 01-05-PLAN.md — Reference header/footer/panel, honest 404, theme persistence e2e, full phase gate
+**UI hint:** yes
 
 ### Phase 2: Core Loop - Create & Redirect
 **Goal**: The product's core value works end to end — the admin creates a link, sees it in the list with a copyable short URL on the configured domain, and that URL redirects visitors to the destination dependably and honestly.
@@ -109,7 +115,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Authenticated Shell | 0/0 | Not started | - |
+| 1. Foundation & Authenticated Shell | 0/5 | Not started | - |
 | 2. Core Loop - Create & Redirect | 0/0 | Not started | - |
 | 3. Link Management & Click Analytics | 0/0 | Not started | - |
 | 4. Settings - Short Domain & Profile | 0/0 | Not started | - |
