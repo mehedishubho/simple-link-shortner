@@ -36,10 +36,19 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. Admin can switch light/dark/system from the header toggle and the choice persists across reloads
 **Plans:** 5 plans
 Plans:
+**Wave 1**
 - [ ] 01-01-PLAN.md — Boot on an empty database: toolchain, env, single tuned pool, full schema + Better Auth tables, `pnpm db:migrate` from empty (package-legitimacy gate)
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 01-02-PLAN.md — Themed UI foundation: shadcn init, UI-SPEC OKLCH tokens + class-based dark mode, ThemeProvider, 3-state theme toggle
+
+**Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 01-03-PLAN.md — First-visit setup creates the admin (race-safe), signs in, protected `/dashboard` + `/settings` with return-path redirects
+
+**Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 01-04-PLAN.md — Sign in with return-to-page (open-redirect safe), generic errors, genuine logout from the header
+
+**Wave 5** *(blocked on Wave 4 completion)*
 - [ ] 01-05-PLAN.md — Reference header/footer/panel, honest 404, theme persistence e2e, full phase gate
 **UI hint:** yes
 
