@@ -1,7 +1,8 @@
 ---
 phase: "1"
 slug: "foundation-authenticated-shell"
-status: draft
+status: approved
+reviewed_at: "2026-12-23"
 shadcn_initialized: false
 preset: none
 created: "2026-12-23"
@@ -144,6 +145,7 @@ Hover/selected states use `muted`/`accent` tokens, never `primary`. Hyperlink te
 | Empty state body | "No links yet — create your first link." (verbatim D-20; muted, centered inside the "Your links" panel). No stats, no quota panel, no fake numbers — the usage panel is Phase 5 |
 | Error state (sign-in) | Inline alert inside the card: "Invalid email or password." — generic; never reveals which field was wrong (D-24) |
 | Error state (setup, server-side) | "Couldn't create your account. Your details are preserved — please try again." (retryable; input preserved per D-30) |
+| Error state (logout) | "Couldn't sign out. Try again." — retryable inline alert; the admin stays signed in (added by the UI state probe, user decision 2026-12-23) |
 | Field validation copy | "Enter a valid email address." / "Password must be at least 12 characters." / "Passwords do not match." |
 | Live rule hint (setup) | "Must be at least 12 characters." — visible under the password field before first submit and validated live while typing (D-28) |
 | Settings stub | Heading "Settings"; body "Settings arrive in Phase 4." (D-21) |
@@ -161,7 +163,65 @@ Hover/selected states use `muted`/`accent` tokens, never `primary`. Hyperlink te
 
 ## UI Considerations
 
-Reserved — populated by the ui-phase UI-consideration probe after checker approval (orchestrator handoff, 2026-12-23). Empty-state and error-state copy above lives in `## Copywriting Contract`; this section will cover state coverage and reference those rows.
+> Populated by the ui-phase UI-consideration probe (Step 9.5) and lifted by plan-phase's
+> `## UI Considerations` lift rule via the identical rule as SPEC `## Edge Coverage`. Shape-rooted UI *state*
+> coverage (empty / loading / error / populated / partial / overflow / zero-one-many / long-text).
+> Empty-state and error-state COPY live in `## Copywriting Contract` above — this section covers
+> state coverage and REFERENCES those rows rather than restating the copy (de-dup).
+
+Applicable state considerations resolved: 27 covered, 0 backstop, 0 unresolved (39 applicable; the other 12 are dismissed with recorded reasons)
+
+**Element kinds** (confirmed with the user 2026-12-23; the wording-based classifier's false list/media tags on "card" and "icon" were corrected): `setup-form`, `sign-in-form` = form + interactive-control + static-content · `app-header-nav` = nav + interactive-control + static-content · `theme-toggle`, `logout-button`, `password-visibility-toggle` = interactive-control · `links-panel` = list-collection + static-content · `app-footer`, `settings-stub`, `not-found-page` = static-content.
+
+| Category | Element(s) | Status | Resolution / Reason |
+|----------|------------|--------|---------------------|
+| empty | setup-form | ✅ covered | The setup form renders its three fields empty, with the 12-character rule hint visible before the first submit (Copywriting Contract: Live rule hint; D-27, D-28). |
+| loading | setup-form | ✅ covered | While the setup submit is pending the button shows its pending label, is disabled and prevents double-submit (Copywriting Contract: Pending-state copy). |
+| error | setup-form | ✅ covered | A server-side setup failure shows the retryable inline alert with every input preserved (Copywriting Contract: Error state (setup, server-side); D-30); invalid input shows the field-validation copy. |
+| partial | setup-form | ✅ covered | A partially filled setup form validates live while typing: the 12-character rule and the confirm-password match update before submit (D-28). |
+| overflow | setup-form | ✅ covered | The setup card's fixed copy (wordmark, heading, subtext, rule hint) wraps naturally inside the 400px card and is never truncated. |
+| long-text | setup-form | ✅ covered | Email, password and confirm-password inputs stay single-line and scroll inside the field. |
+| empty | sign-in-form | ✅ covered | The sign-in form renders with empty email and password fields and no pre-filled values. |
+| loading | sign-in-form | ✅ covered | While the sign-in submit is pending the button shows its pending label, is disabled and prevents double-submit (Copywriting Contract: Pending-state copy). |
+| error | sign-in-form | ✅ covered | A failed sign-in shows the generic inline alert inside the card and never reveals which field was wrong (Copywriting Contract: Error state (sign-in); D-24). |
+| partial | sign-in-form | ✅ covered | Sign-in validates on submit only: a missing or invalid field shows the contract's existing error copy and the typed values are kept. |
+| overflow | sign-in-form | ✅ covered | The sign-in card's fixed copy (wordmark, heading, subtext) wraps naturally inside the 400px card and is never truncated. |
+| long-text | sign-in-form | ✅ covered | Email and password inputs stay single-line and scroll inside the field. |
+| loading | app-header-nav | ⛔ dismissed | Not applicable: the header nav is server-rendered with each protected page and has no in-flight state (user decision 2026-12-23). |
+| error | app-header-nav | ⛔ dismissed | Not applicable: the header nav is server-rendered with each protected page and has no separate failure state (user decision 2026-12-23). |
+| overflow | app-header-nav | ✅ covered | At narrow widths the brand and the icon controls stay visible and the nav wraps or condenses (D-33); the thorough responsive pass is Phase 5. |
+| long-text | app-header-nav | ✅ covered | Brand name and nav labels are the fixed strings in the Copywriting Contract and wrap naturally at narrow widths (D-33). |
+| loading | theme-toggle | ⛔ dismissed | Not applicable: the theme cycle is an instant, local state change with no in-flight state (user decision 2026-12-23). |
+| error | theme-toggle | ⛔ dismissed | Not applicable: the theme cycle is a local state change with no failure path (user decision 2026-12-23). |
+| long-text | theme-toggle | ✅ covered | Tooltip and aria-label are the fixed strings in the Copywriting Contract (icon-button labels); the control carries no variable-length text. |
+| loading | logout-button | ✅ covered | While sign-out is in flight the logout button is disabled and its label is unchanged. |
+| error | logout-button | ✅ covered | A failed sign-out keeps the admin signed in and shows a retryable inline alert (Copywriting Contract: Error state (logout)). |
+| long-text | logout-button | ✅ covered | Tooltip and aria-label are the fixed string from the Copywriting Contract (icon-button labels); the control carries no variable-length text. |
+| loading | password-visibility-toggle | ⛔ dismissed | Not applicable: showing or hiding the password is an instant, local toggle with no in-flight state (user decision 2026-12-23). |
+| error | password-visibility-toggle | ⛔ dismissed | Not applicable: the visibility toggle is local with no failure path (user decision 2026-12-23). |
+| long-text | password-visibility-toggle | ✅ covered | The aria-label is one of the two fixed strings in the Copywriting Contract (icon-button labels); the control carries no variable-length text. |
+| empty | links-panel | ✅ covered | The 'Your links' panel shows the empty state (Copywriting Contract: Empty state heading and body; D-20), muted and centered, with no stats or quota panel. |
+| loading | links-panel | ⛔ dismissed | Out of Phase 1 scope: loading (skeleton) states are Phase 5 (UI-02); the Phase 1 panel fetches no data. |
+| error | links-panel | ⛔ dismissed | Out of Phase 1 scope: error-with-retry states are Phase 5 (UI-02); the Phase 1 panel fetches no data. |
+| populated | links-panel | ⛔ dismissed | Out of Phase 1 scope: the links list arrives in Phase 2 (LINK-04). |
+| partial | links-panel | ⛔ dismissed | Out of Phase 1 scope: no link rows exist until the Phase 2 list. |
+| overflow | links-panel | ⛔ dismissed | Out of Phase 1 scope: list overflow and truncation belong to the Phase 2 list and the Phase 5 responsive pass (UI-03). |
+| zero-one-many | links-panel | ⛔ dismissed | Out of Phase 1 scope: only the zero state exists in Phase 1; one and many items arrive with the Phase 2 list. |
+| long-text | links-panel | ✅ covered | The empty-state copy is the fixed string from the Copywriting Contract and wraps naturally inside the panel. |
+| overflow | app-footer | ✅ covered | The footer line is fixed copy (Copywriting Contract: Brand) that wraps naturally inside the centered column; nothing is clipped or truncated. |
+| long-text | app-footer | ✅ covered | The footer carries only the fixed brand line from the Copywriting Contract; there is no variable-length text. |
+| overflow | settings-stub | ✅ covered | Heading and note are fixed short copy (Copywriting Contract: Settings stub) that wraps naturally inside the content column; nothing is clipped or truncated. |
+| long-text | settings-stub | ✅ covered | The settings stub carries only the fixed heading and note from the Copywriting Contract; there is no variable-length text. |
+| overflow | not-found-page | ✅ covered | Heading, body and the 'Go home' link are fixed short copy (Copywriting Contract: 404 page) that wraps naturally inside the content column; nothing is clipped or truncated. |
+| long-text | not-found-page | ✅ covered | The 404 page carries only the fixed heading and body from the Copywriting Contract; there is no variable-length text. |
+
+<!-- Status vocabulary (locked by probe-core projectTruths):
+     ✅ covered   → a plain truth string lifted into must_haves.truths
+     🧪 backstop  → a flat scalar { statement, verification: backstop }; at verify time, no explicit
+                    evidence → insufficient_spec → human_needed (never a silent pass, #1154)
+     ⚠ unresolved → an explicit planner assumption (surfaced, never silently dropped)
+     ⛔ dismissed  → not applicable or out of phase scope; the reason is the audit trail and the row is not lifted
+     Rows are REPLACED (not appended) on a probe re-run — idempotent. -->
 
 ---
 
@@ -178,12 +238,12 @@ Note for the Phase 1 init task: when `shadcn init` + `add` run, record the vendo
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
-- [ ] Dimension 7 Inventory Provenance: PASS
+- [x] Dimension 1 Copywriting: PASS
+- [x] Dimension 2 Visuals: FLAG (non-blocking) — no explicit per-screen primary visual anchor declared
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: PASS
+- [x] Dimension 5 Spacing: PASS
+- [x] Dimension 6 Registry Safety: PASS
+- [x] Dimension 7 Inventory Provenance: FLAG (non-blocking) — `Could not enumerate` until the Phase 1 shadcn init task runs
 
-**Approval:** pending
+**Approval:** approved 2026-12-23 (gsd-ui-checker: APPROVED with 2 non-blocking recommendations; the logout error row and `## UI Considerations` were added after the check, from the state-coverage probe)
