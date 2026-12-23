@@ -8,6 +8,11 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   test: {
+    // The live-PostgreSQL suites share one dev database and truncate it
+    // between tests — parallel test FILES would trample each other's rows
+    // and locks (TRUNCATE waits on the sibling worker's open auth
+    // transaction until statement_timeout). Run files sequentially.
+    fileParallelism: false,
     projects: [
       {
         test: {
