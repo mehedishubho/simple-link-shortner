@@ -13,3 +13,18 @@ export const adminCredentialsSchema = z.object({
     error: "Password must be at least 12 characters.",
   }),
 });
+
+/**
+ * The setup form's full contract: the credential rules plus the
+ * confirm-password field (D-27 — guards against a typo locking the single
+ * admin out with no email recovery). Confirm runs client-side live
+ * validation and the same contract re-validates server-side.
+ */
+export const setupFormSchema = adminCredentialsSchema
+  .extend({
+    confirmPassword: z.string().min(1),
+  })
+  .refine((value) => value.password === value.confirmPassword, {
+    error: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
