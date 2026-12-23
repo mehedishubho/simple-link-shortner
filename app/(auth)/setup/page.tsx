@@ -19,7 +19,9 @@ export default async function SetupPage() {
   return (
     <Card className="w-full max-w-[400px]">
       <CardHeader>
-        <CardTitle>Set up Simple Link Shortner</CardTitle>
+        <CardTitle>
+          <h1 className="text-xl font-semibold">Set up Simple Link Shortner</h1>
+        </CardTitle>
         <CardDescription>
           This one-time screen creates the admin account for your workspace.
         </CardDescription>
