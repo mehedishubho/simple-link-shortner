@@ -34,13 +34,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The acting user comes only from the session — tests prove an unauthenticated server action is rejected and a client-supplied user ID in a payload is never honored
   4. Admin can log out from the header and the session is genuinely invalid (revisiting a protected page requires signing in again)
   5. Admin can switch light/dark/system from the header toggle and the choice persists across reloads
-**Plans:** 1/5 plans executed
+**Plans:** 2/5 plans executed
 Plans:
 **Wave 1**
 - [x] 01-01-PLAN.md — Boot on an empty database: toolchain, env, single tuned pool, full schema + Better Auth tables, `pnpm db:migrate` from empty (package-legitimacy gate)
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 01-02-PLAN.md — Themed UI foundation: shadcn init, UI-SPEC OKLCH tokens + class-based dark mode, ThemeProvider, 3-state theme toggle
+- [x] 01-02-PLAN.md — Themed UI foundation: shadcn init, UI-SPEC OKLCH tokens + class-based dark mode, ThemeProvider, 3-state theme toggle
 
 **Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 01-03-PLAN.md — First-visit setup creates the admin (race-safe), signs in, protected `/dashboard` + `/settings` with return-path redirects
@@ -124,7 +124,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Authenticated Shell | 1/5 | In Progress | - |
+| 1. Foundation & Authenticated Shell | 2/5 | In Progress | - |
 | 2. Core Loop - Create & Redirect | 0/0 | Not started | - |
 | 3. Link Management & Click Analytics | 0/0 | Not started | - |
 | 4. Settings - Short Domain & Profile | 0/0 | Not started | - |
