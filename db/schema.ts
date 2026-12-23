@@ -22,7 +22,9 @@ export const links = pgTable(
     userId: uuid("user_id")
       .notNull()
       .references(() => user.id),
-    code: text("code").notNull().unique(),
+    // Explicit constraint name: Postgres's default for an inline UNIQUE is
+    // links_code_key; the migration contract expects links_code_unique.
+    code: text("code").notNull().unique("links_code_unique"),
     destinationUrl: text("destination_url").notNull(),
     title: text("title"),
     status: text("status", { enum: ["active", "inactive"] })

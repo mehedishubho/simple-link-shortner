@@ -3,8 +3,8 @@ import { defineRelations } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { env } from "@/lib/env";
-import { clickEvents } from "./schema-click-events";
 import * as authSchema from "./auth-schema";
+import { clickEvents } from "./schema-click-events";
 import * as schema from "./schema";
 
 /**
@@ -21,8 +21,14 @@ export const pool = new Pool({
 });
 
 // RQBv2 (drizzle-orm 1.0-rc): tables register through defineRelations —
-// relations are auto-inferred from the schema's foreign keys.
-const relations = defineRelations({ ...schema, ...authSchema, clickEvents });
+// relations are auto-inferred from the schema's foreign keys. The Better Auth
+// CLI generates `authRelations` as a defineRelationsPart, which must be
+// spread AFTER the full defineRelations entries.
+const { authRelations, ...authTables } = authSchema;
+const relations = {
+  ...defineRelations({ ...schema, ...authTables, clickEvents }),
+  ...authRelations,
+};
 
 export const db = drizzle({
   client: pool,
