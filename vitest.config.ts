@@ -1,13 +1,13 @@
 import "dotenv/config";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   test: {
-    // Plan 02 adds the jsdom project alongside this node project.
     projects: [
       {
         test: {
@@ -15,6 +15,15 @@ export default defineConfig({
           environment: "node",
           include: ["tests/**/*.test.ts"],
           testTimeout: 20_000,
+        },
+      },
+      {
+        plugins: [react()],
+        test: {
+          name: "jsdom",
+          environment: "jsdom",
+          include: ["tests/**/*.test.tsx"],
+          setupFiles: ["tests/setup.ts"],
         },
       },
     ],
