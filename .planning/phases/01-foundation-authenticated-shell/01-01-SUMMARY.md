@@ -7,13 +7,13 @@ tags: [drizzle, drizzle-kit, postgresql, better-auth, zod, pg, vitest, migration
 # Dependency graph
 requires: []
 provides:
-  - Zod 4 env module (`lib/env.ts`) failing fast on missing/short DATABASE_URL / BETTER_AUTH_SECRET / BETTER_AUTH_URL
-  - Single module-scope tuned pg.Pool + Drizzle client (`db/index.ts`) over RQBv2 relations (app tables + auth tables + click_events)
-  - Full app schema (`db/schema.ts`: links, link_visitors, app_settings) and ORM typing for partitioned click_events (`db/schema-click-events.ts`)
-  - CLI-generated Better Auth tables (`db/auth-schema.ts`, uuid PKs) and the single-admin server instance (`features/auth/server/auth.ts`)
-  - Committed migration stream: `drizzle/20261223134605_init` (7 tables) + `drizzle/20261223134606_click_events_partitions` (PARTITION BY RANGE + first monthly partition)
-  - Documented provisioning commands (`pnpm db:generate` / `pnpm db:migrate`) + `.env.example`
-  - Test infrastructure (`vitest.config.ts` node project) and the migrate-from-empty proof (`tests/db/migrate.test.ts`)
+  - "Zod 4 env module (`lib/env.ts`) failing fast on missing/short DATABASE_URL / BETTER_AUTH_SECRET / BETTER_AUTH_URL"
+  - "Single module-scope tuned pg.Pool + Drizzle client (`db/index.ts`) over RQBv2 relations (app tables + auth tables + click_events)"
+  - "Full app schema (`db/schema.ts`: links, link_visitors, app_settings) and ORM typing for partitioned click_events (`db/schema-click-events.ts`)"
+  - "CLI-generated Better Auth tables (`db/auth-schema.ts`, uuid PKs) and the single-admin server instance (`features/auth/server/auth.ts`)"
+  - "Committed migration stream: `drizzle/20261223134605_init` (7 tables) + `drizzle/20261223134606_click_events_partitions` (PARTITION BY RANGE + first monthly partition)"
+  - "Documented provisioning commands (`pnpm db:generate` / `pnpm db:migrate`) + `.env.example`"
+  - "Test infrastructure (`vitest.config.ts` node project) and the migrate-from-empty proof (`tests/db/migrate.test.ts`)"
 affects: [01-02 (auth shell), 01-03 (setup screen), 01-04, 01-05, phase-02 redirect, phase-03 analytics partitions]
 
 # Actuals (#2632) — pairs with the plan's estimate to calibrate future estimates.
