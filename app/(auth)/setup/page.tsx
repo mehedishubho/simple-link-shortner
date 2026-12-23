@@ -7,6 +7,9 @@ import { getSession } from "@/features/auth/server/session";
 
 export const metadata: Metadata = { title: "Set up" };
 
+// Session is read at request time; without this the cacheComponents build fails.
+export const instant = false;
+
 /**
  * First-run setup (D-09, D-13): a signed-in visitor is sent to the
  * dashboard; once any admin exists this page behaves as if it never

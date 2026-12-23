@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import { getSession } from "@/features/auth/server/session";
 
+// Session is read at request time; without this the cacheComponents build fails.
+export const instant = false;
+
 /**
  * Protected shell layout. The session read here is a UX-level gate only —
  * every page, server action and service re-verifies the session itself

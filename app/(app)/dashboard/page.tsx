@@ -4,6 +4,9 @@ import { requireUser } from "@/features/auth/server/session";
 
 export const metadata: Metadata = { title: "My links" };
 
+// Session is read at request time; without this the cacheComponents build fails.
+export const instant = false;
+
 /**
  * Dashboard content area in Phase 1 (D-20): the panel headings and the
  * honest empty state. No stats, no quota panel, no disabled/inert form —

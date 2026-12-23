@@ -3,6 +3,9 @@ import { requireUser } from "@/features/auth/server/session";
 
 export const metadata: Metadata = { title: "Settings" };
 
+// Session is read at request time; without this the cacheComponents build fails.
+export const instant = false;
+
 /**
  * Protected stub (D-21): exists so the protected-route redirect criterion
  * covers it; real settings arrive in Phase 4.

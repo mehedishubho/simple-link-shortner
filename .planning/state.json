@@ -1,0 +1,43 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": null,
+  "phases": [
+    {
+      "number": "1",
+      "name": "Foundation & Authenticated Shell",
+      "status": "pending"
+    },
+    {
+      "number": "2",
+      "name": "Core Loop - Create & Redirect",
+      "status": "pending"
+    },
+    {
+      "number": "3",
+      "name": "Link Management & Click Analytics",
+      "status": "pending"
+    },
+    {
+      "number": "4",
+      "name": "Settings - Short Domain & Profile",
+      "status": "pending"
+    },
+    {
+      "number": "5",
+      "name": "Dashboard Search, States & Accessibility",
+      "status": "pending"
+    },
+    {
+      "number": "6",
+      "name": "Load Test Gate & Hardening",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 1 of 6 · 0% · executing"
+  },
+  "updated_at": "2026-12-23T10:10:11.453Z"
+}
