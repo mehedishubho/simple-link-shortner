@@ -12,6 +12,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Non-app directories: agent/tooling runtime dirs (GSD core, skills,
+    // planning artifacts, editor-agent runtimes).
+    ".claude/**",
+    ".agents/**",
+    ".planning/**",
+    ".commandcode/**",
+    ".opencode/**",
+    ".zcode/**",
   ]),
 ]);
 
